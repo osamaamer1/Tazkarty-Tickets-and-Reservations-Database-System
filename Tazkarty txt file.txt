@@ -1,0 +1,185 @@
+	Table creations
+----------------
+
+create table User_Accs
+(U_ID number(15) not null,
+F_name varchar2(30) not null,
+M_name varchar2(30) not null,
+L_name varchar2(30) not null,
+phon_number number(16),
+Language varchar2(9) not null,
+city varchar2(15) ,
+DOB Date ,
+Email varchar(20) not null,
+Gender varchar2(1),
+IsMarried number(1)
+
+Constraint pk_uid Primary key (U_ID)
+
+);
+
+
+
+create table Dependents
+(UU_ID number (15) not null,
+Dname varchar2(30) not null,
+Gander varchar2(1),
+DOB date not null,
+Relationship varchar(20) not null
+);
+
+
+CREATE table Matches
+(M_ID number(10) not null,
+Team_1 varchar2(20) not null,
+Team_2 varchar2(20) not null,
+MDate date not null,
+Gate varchar2(7),
+KickOff number(6)
+);
+
+
+CREATE TABLE ENTERTAINMET
+(E_ID number(9) not null,
+e_name varchar2(20) not null,
+start_Date date ,
+end_date date,
+numOfShows number(10)
+);
+
+
+create table entertaiment_time
+(E_ID number(9) not null,
+Start_time number(6) not null,
+end_time number(6) not null
+);
+
+
+create table Event_location    
+(
+  E_location varchar2(40) not null,
+  E_ID number(9) not null
+);
+
+
+create table Stadium_location
+(
+S_location varchar2(49) not null,
+M_ID number(9) not null
+);
+
+
+create table entertainment_Tickets
+(
+ET_ID number(9) not null,
+U_ID number(9) not null,
+E_ID number(9) not null,
+price number(5),
+Seat_Num number(4),
+Register_Date date,
+discount number(5)
+);
+
+create table Match_Tickets
+(MT_ID number(9) not null,
+U_ID number(9) not null,
+M_ID number(9) not null,
+price number(5),
+Seat_Num number(4),
+Register_Date date
+);
+__________________________________________
+
+Adding constraint
+-----------------
+
+ALTER TABLE User_Accs ADD CONSTRAINT PK_User_Accs PRIMARY KEY(U_ID);
+
+ALTER TABLE Dependents ADD CONSTRAINT PK_Dependents PRIMARY KEY(UU_ID, Dname);
+ALTER TABLE Dependents ADD CONSTRAINT FK_Dependents FOREIGN KEY(UU_ID) REFERENCES User_Accs(U_ID);
+
+
+ALTER TABLE Event_location ADD CONSTRAINT FK_Event_location FOREIGN KEY (E_ID) REFERENCES ENTERTAINMET(E_ID);
+
+ALTER TABLE ENTERTAINMET ADD CONSTRAINT PK_entertainment PRIMARY KEY(E_ID);
+
+ALTER TABLE Entertainment_Tickets ADD CONSTRAINT PK_entertainment_Tickets PRIMARY KEY (ET_ID);
+ALTER TABLE Entertainment_Tickets ADD CONSTRAINT FK_entertainment_Tickets2 FOREIGN KEY (E_ID) REFERENCES ENTERTAINMET(E_ID);
+ALTER TABLE Entertainment_Tickets ADD CONSTRAINT FK_entertainment_Tickets FOREIGN KEY (U_ID) REFERENCES User_Accs(U_ID);
+
+
+ALTER TABLE entertaiment_time ADD CONSTRAINT FK_entertainment_time FOREIGN KEY (E_ID) REFERENCES ENTERTAINMET(E_ID);
+
+ALTER TABLE Matches ADD CONSTRAINT PK_Matches PRIMARY KEY(M_ID);
+
+ALTER TABLE Match_Tickets ADD CONSTRAINT PK_Match_Tickets PRIMARY KEY (MT_ID);
+ALTER TABLE Match_Tickets ADD CONSTRAINT FK_Match_Tickets FOREIGN KEY (U_ID) REFERENCES User_Accs(U_ID);
+ALTER TABLE Match_Tickets ADD CONSTRAINT FK_Match_Tickets2 FOREIGN KEY (M_ID) REFERENCES Matches(M_ID);
+
+
+ALTER TABLE Stadium_location ADD CONSTRAINT PK_Stadium_location PRIMARY KEY (M_ID, S_location);
+ALTER TABLE Stadium_Location ADD CONSTRAINT FK_Stadium_location FOREIGN KEY (M_ID) REFERENCES Matches(M_ID);
+________________________________________________________
+
+Insertion Statments
+--------------------
+
+INSERT INTO User_Accs VALUES (10, 'Hamada', 'Al Sayed', 'Ahmed', 01009160808, 'Arabic', 'Nasr City', '30-NOV-2002', 'hamada@gmail.com', 'M', 0);
+INSERT INTO User_Accs VALUES (20, 'John', 'Magdy', 'Yaaqob', 01036951301, 'Spanish', 'Mountain View', '5-MAY-1970', 'mahmoud56@gmail.com', 'M', 0);
+INSERT INTO User_Accs VALUES (30, 'Maryam', 'Ahmed', 'Jehad', 01096137106, 'Arabic', 'Sheikh Zayed', '19-JAN-1984', 'maryem56@gmail.com', 'F', 1);
+INSERT INTO User_Accs VALUES (40, 'Basyoni', 'Basyoni', 'Gamal', 01203120803, 'Arabic', 'Sheraton', '7-DEC-2000', 'basyoni156@gmail.com', 'M', 0);
+INSERT INTO User_Accs VALUES (50, 'Nour', 'Ramy', 'Osama', 01009465302, 'Arabic', 'Heliopolis', '16-SEP-1995', 'nourramy02@gmail.com', 'F', 1);
+
+INSERT INTO Dependents VALUES (10, 'Kamal', 'M', '12-FEB-2000', 'Son');
+INSERT INTO Dependents VALUES (20, 'Stephen', 'M','19-SEP-1972', 'Daughter');
+INSERT INTO Dependents VALUES (30, 'Mona', 'F', '21-MAY-1979', 'Son');
+INSERT INTO Dependents VALUES (40, 'Shaker','M', '7-MAY-1998', 'Son');
+INSERT INTO Dependents VALUES (50, 'Salma', 'F', '16-NOV-1992', 'Daughter');
+
+
+insert into event_location(E_location, E_ID) values('Opera', 101);
+insert into event_location(E_location, E_ID) values('Hilton Hotel Theatre', 102);
+insert into event_location(E_location, E_ID) values('Fifth settlement', 103);
+insert into event_location(E_location, E_ID) values('Sixth Of October City', 104);
+insert into event_location(E_location, E_ID) values('Sheikh Zayed City', 105);
+insert into event_location(E_location, E_ID) values('El Zamalek', 106);
+
+insert into matches(m_id, team_1, team_2, mdate, gate, kickoff) values (1, 'Argentina', 'France', '03-APR-2022','G1',7);
+insert into matches(m_id, team_1, team_2, mdate, gate, kickoff) values (2, 'Moroco', 'France', '23-MAY-2022', 'G3',5);
+insert into matches(m_id, team_1, team_2, mdate, gate, kickoff) values (3, 'Moroco', 'Portugal', '12-APR-2022', 'G1',9);
+insert into matches(m_id, team_1, team_2, mdate, gate, kickoff) values (4, 'Japan', 'Brazil', '13-MAR-2022', 'G2',5);
+insert into matches(m_id, team_1, team_2, mdate, gate, kickoff) values (5, 'Japan', 'Germany', '10-APR-2022', 'G3',4);
+
+
+insert into entertaiment_time(e_id, start_time, end_time)values(101, 5,11);
+insert into entertaiment_time(e_id, start_time, end_time)values(102, 2,8);
+insert into entertaiment_time(e_id, start_time, end_time)values(103, 9,12);
+insert into entertaiment_time(e_id, start_time, end_time)values(104, 6,12);
+insert into entertaiment_time(e_id, start_time, end_time)values(105, 7,10);
+insert into entertaiment_time(e_id, start_time, end_time)values(106, 8,1);
+
+
+insert into stadium_location(S_LOCATION, M_ID) values('Cairo International Stadium', 1);
+insert into stadium_location(S_LOCATION, M_ID) values('Alexandria Stadium', 2);
+insert into stadium_location(S_LOCATION, M_ID) values('Mansoura Stadium', 3);
+insert into stadium_location(S_LOCATION, M_ID) values('Cairo International Stadium', 4);
+insert into stadium_location(S_LOCATION, M_ID) values('Alexandria Stadium', 5);
+
+insert into match_tickets(mt_id, u_id, m_id, price, seat_num, register_date) values (301,10,1,150,2330,'01-APR-2022');
+insert into match_tickets(mt_id, u_id, m_id, price, seat_num, register_date) values (302,20,2,180,2331,'08-APR-2022');
+insert into match_tickets(mt_id, u_id, m_id, price, seat_num, register_date) values (303,30,3,200,2332,'09-MAR-2022');
+insert into match_tickets(mt_id, u_id, m_id, price, seat_num, register_date) values (304,40,4,190,2333,'10-MAY-2022');
+insert into match_tickets(mt_id, u_id, m_id, price, seat_num, register_date) values (305,50,5,250,2334,'03-JAN-2022');
+
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows) values (101,'Omar Khairat','01-APR-2022','03-APR-2022',3);
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows) values (102,'Amr Diab Concert','01-MAY-2022','02-MAY-2022',2);
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows)values (103,'Tamer Hosny','05-MAY-2023','07-MAY-2023',3);
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows) values (104,'Disney on ice','01-APR-2022','07-APR-2022',7);
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows) values (105,'Cairokee','03-JUN-2022','03-JUN-2022',1);
+insert into entertainmet(e_id, e_name, start_date, end_date, numofshows)values (106,'Halloween party','30-OCT-2022','01-NOV-2022',1);
+
+insert into entertainment_tickets(et_id, u_id, e_id, price, seat_num, register_date, discount) values (200,10,101,150,2330,'01-APR-2022', 10);
+insert into entertainment_tickets(et_id, u_id, e_id, price, seat_num, register_date, discount) values (201,20,102,180,2331,'08-APR-2022', 20);
+insert into entertainment_tickets(et_id, u_id, e_id, price, seat_num, register_date, discount) values (202,30,103,200,2332,'09-MAR-2022', 0);
+insert into entertainment_tickets(et_id, u_id, e_id, price, seat_num, register_date, discount) values (203,40,104,190,2333,'10-MAY-2022', 10);
+insert into entertainment_tickets(et_id, u_id, e_id, price, seat_num, register_date, discount) values (204,50,105,250,2334,'03-JAN-2022', 25);
